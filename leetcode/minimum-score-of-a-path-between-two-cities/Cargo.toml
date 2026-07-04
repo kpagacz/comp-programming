@@ -1,0 +1,6 @@
+[package]
+name = "minimum-score-of-a-path-between-two-cities"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
