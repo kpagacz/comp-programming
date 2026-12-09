@@ -392,6 +392,7 @@ fn part2(input: &str) -> usize {
     let board = parse_input(input);
     let partially_filled = deduce_damaged(board);
     let filled = raster_order_fill(partially_filled);
+    println!("{filled}");
     calculate_print_time(&filled)
 }
 
