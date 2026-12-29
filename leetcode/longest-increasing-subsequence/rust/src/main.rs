@@ -17,20 +17,15 @@ impl Solution {
 
     pub fn length_of_lis_smarter(nums: Vec<i32>) -> i32 {
         let mut arr = Vec::with_capacity(nums.len());
-        arr.push(nums[0]);
-
-        for &number in nums.iter().skip(1) {
-            match number.cmp(arr.last().unwrap()) {
-                std::cmp::Ordering::Less => match arr.binary_search(&number) {
-                    Ok(_) => {}
-                    Err(idx) => arr[idx] = number,
-                },
-                std::cmp::Ordering::Equal => continue,
-                std::cmp::Ordering::Greater => arr.push(number),
+        for num in nums {
+            let pp = arr.partition_point(|&x| x < num);
+            if pp == arr.len() {
+                arr.push(num);
+            } else {
+                arr[pp] = num;
             }
         }
-
-        arr.len() as i32
+        arr.len() as _
     }
 }
 
