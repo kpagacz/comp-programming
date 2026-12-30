@@ -4,31 +4,32 @@ pub struct Solution;
 impl Solution {
     pub fn largest_divisible_subset(mut nums: Vec<i32>) -> Vec<i32> {
         let n = nums.len();
-        let mut prev = vec![usize::MAX; n];
         let mut dp = vec![0; n];
-
+        let mut parent = vec![usize::MAX; n];
         nums.sort_unstable();
 
-        let mut max_id = usize::MAX;
         for i in 0..n {
+            dp[i] = 1;
             for j in 0..i {
-                if nums[i] % nums[j] == 0 && dp[j] >= dp[i] {
+                if nums[i] % nums[j] == 0 && dp[j] + 1 >= dp[i] {
                     dp[i] = dp[j] + 1;
-                    prev[i] = j;
+                    parent[i] = j;
                 }
             }
-
-            if max_id == usize::MAX || dp[i] > dp[max_id] {
-                max_id = i;
-            }
         }
 
-        let mut answer = Vec::default();
-        while max_id != usize::MAX {
-            answer.push(nums[max_id]);
-            max_id = prev[max_id];
-        }
-        answer
+        dp.into_iter()
+            .enumerate()
+            .max_by_key(|(_, size)| *size)
+            .map(|(mut pos, _)| {
+                let mut answer = vec![];
+                while pos != usize::MAX {
+                    answer.push(nums[pos]);
+                    pos = parent[pos];
+                }
+                answer
+            })
+            .expect("There is a max, the array is not empty")
     }
 }
 
