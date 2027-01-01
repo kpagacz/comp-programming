@@ -1,0 +1,6 @@
+[package]
+name = "minimum-operations-to-make-the-array-k-increasing"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
